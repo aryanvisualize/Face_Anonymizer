@@ -21,9 +21,25 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 st.set_page_config(page_title="Face Blur", layout="centered")
+st.html(
+    """
+    <style>
+    .block-container {
+        width: min(42rem, calc(100vw - 2rem)) !important;
+        max-width: min(42rem, calc(100vw - 2rem)) !important;
+        padding: 3rem 0 2rem !important;
+        margin-inline: auto;
+        box-sizing: border-box;
+    }
+    .stMarkdown p {
+        overflow-wrap: anywhere;
+    }
+    </style>
+    """
+)
 
 st.title("Face Blur")
-st.write("Upload a short video to blur detected faces and download the result.")
+st.write("Blur faces in a video. Download the result.")
 
 uploaded_video = st.file_uploader(
     "Choose a video",
@@ -32,8 +48,9 @@ uploaded_video = st.file_uploader(
     help="MP4, MOV, MKV, or AVI. Maximum duration: 3 minutes.",
 )
 
-st.caption("Up to 180 seconds and 200 MB. Processing runs on this app's server.")
-st.caption("Temporary processing files are removed afterward. Do not upload sensitive video.")
+st.caption("Limit: 3 minutes · 200 MB.")
+st.caption("Uploads are processed on the host. Avoid sensitive video.")
+st.caption("Temporary files are removed after processing.")
 
 if uploaded_video is None:
     st.session_state.pop("face_blur_result", None)
@@ -55,6 +72,7 @@ else:
         st.caption(f"Selected: {uploaded_video.name} · {size_mb:.1f} MB")
 
         if st.button("Blur faces", type="primary", use_container_width=True):
+            st.session_state.pop("face_blur_result", None)
             if not MODEL_PATH.is_file():
                 st.error("The face detection model is missing from the app deployment.")
             else:
