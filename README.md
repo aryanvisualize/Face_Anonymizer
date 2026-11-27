@@ -31,9 +31,9 @@ The YuNet model is included at `models/face_detection_yunet_2023mar.onnx` and co
 
 ## Deploy for free with Streamlit Community Cloud
 
-1. Create a GitHub repository that Streamlit can access and push the app files: `app.py`, `blur_faces.py`, `requirements.txt`, `README.md`, and the `models` folder. A public repository is the simplest setup. The `.gitignore` keeps the local virtual environment, videos, outputs, and assignment documents out of the repository.
-2. Sign in at [Streamlit Community Cloud](https://share.streamlit.io/) with GitHub and choose **Create app**.
-3. Select the repository, its branch, and `app.py` as the entrypoint. In **Advanced settings**, select Python 3.11, then deploy.
+1. Sign in at [Streamlit Community Cloud](https://share.streamlit.io/) with GitHub and choose **Create app**.
+2. Select the existing public repository [aryanvisualize/Face_Anonymizer](https://github.com/aryanvisualize/Face_Anonymizer), branch `main`, and `app.py` as the entrypoint.
+3. In **Advanced settings**, select Python 3.11, then deploy. The repository already includes `requirements.txt` and the YuNet model; `.gitignore` keeps local videos, outputs, assignment documents, and the virtual environment out of Git.
 
 The hosted app receives uploaded videos on its server for processing. Temporary disk files are removed after the run, while the download remains in the active app session. Do not upload sensitive footage. Free hosting has limited, variable CPU and memory, so longer clips can take several minutes to process.
 
